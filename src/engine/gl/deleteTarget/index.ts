@@ -1,0 +1,1 @@
+export { deleteTarget } from "./deleteTarget";

@@ -1,0 +1,12 @@
+.lock {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  transition: opacity 0.3s var(--ease);
+
+  &[data-locked="true"] {
+    opacity: 0.45;
+    cursor: progress;
+  }
+}

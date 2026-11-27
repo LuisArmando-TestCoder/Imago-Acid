@@ -1,0 +1,1 @@
+export { rampOf } from "./rampOf";

@@ -1,0 +1,57 @@
+@use "mixins" as *;
+
+.masthead {
+  grid-area: mast;
+  display: flex;
+  align-items: flex-end;
+  gap: 48px;
+  padding: 22px 28px 18px;
+  border-bottom: 1px solid var(--line);
+
+  @include compact {
+    flex-wrap: wrap;
+    gap: 14px 28px;
+    padding: 18px 20px;
+  }
+}
+
+.wordmark {
+  @include display;
+  display: flex;
+  align-items: flex-start;
+  font-size: clamp(52px, 6.2vw, 92px);
+}
+
+.acid {
+  margin: 0.08em 0 0 0.12em;
+  color: var(--acid);
+  font-size: 0.34em;
+  font-style: italic;
+  letter-spacing: 0;
+  text-shadow: 0 0 24px rgb(212 255 58 / 45%);
+}
+
+.manifesto {
+  max-width: 46ch;
+  padding-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.specs {
+  @include label;
+  display: flex;
+  gap: 18px;
+  margin-left: auto;
+  padding-bottom: 8px;
+
+  li::before {
+    content: "◇ ";
+    color: var(--acid);
+  }
+
+  @include compact {
+    margin-left: 0;
+  }
+}

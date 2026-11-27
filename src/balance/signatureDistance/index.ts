@@ -1,0 +1,1 @@
+export { signatureDistance } from "./signatureDistance";

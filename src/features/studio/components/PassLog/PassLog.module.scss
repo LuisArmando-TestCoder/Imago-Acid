@@ -1,0 +1,37 @@
+@use "mixins" as *;
+
+.log {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 0;
+}
+
+.list {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+
+  @include compact {
+    max-height: 360px;
+  }
+}
+
+.empty {
+  @include display;
+  align-self: start;
+  padding-top: 18px;
+  color: var(--muted);
+  font-size: 26px;
+  font-style: italic;
+}
+
+.total {
+  @include label;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}

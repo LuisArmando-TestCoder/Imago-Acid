@@ -1,0 +1,1 @@
+export { dimensionsFor } from "./dimensionsFor";

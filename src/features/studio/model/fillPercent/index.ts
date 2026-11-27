@@ -1,0 +1,1 @@
+export { fillPercent } from "./fillPercent";

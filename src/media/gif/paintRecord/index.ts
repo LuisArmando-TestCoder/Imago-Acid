@@ -1,0 +1,1 @@
+export { paintRecord } from "./paintRecord";

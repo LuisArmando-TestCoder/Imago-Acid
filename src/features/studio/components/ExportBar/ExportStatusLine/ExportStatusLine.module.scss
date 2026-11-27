@@ -1,0 +1,18 @@
+@use "mixins" as *;
+
+.line {
+  @include label;
+  max-width: 36ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &[data-kind="done"] {
+    color: var(--acid);
+  }
+
+  &[data-kind="error"] {
+    color: var(--rose);
+    white-space: normal;
+  }
+}

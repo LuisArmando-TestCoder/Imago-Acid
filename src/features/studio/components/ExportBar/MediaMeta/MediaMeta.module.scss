@@ -1,0 +1,24 @@
+@use "mixins" as *;
+
+.meta {
+  @include label;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  @include display;
+  overflow: hidden;
+  color: var(--paper);
+  font-size: 22px;
+  font-style: italic;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.detail {
+  font-variant-numeric: tabular-nums;
+}

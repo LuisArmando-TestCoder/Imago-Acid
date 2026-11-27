@@ -1,0 +1,1 @@
+export { afterHit } from "./afterHit";

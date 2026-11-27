@@ -1,0 +1,1 @@
+export { clearRecord } from "./clearRecord";

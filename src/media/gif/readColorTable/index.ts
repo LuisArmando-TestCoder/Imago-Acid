@@ -1,0 +1,1 @@
+export { readColorTable } from "./readColorTable";

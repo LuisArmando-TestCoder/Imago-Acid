@@ -1,0 +1,1 @@
+export { accentOf } from "./accentOf";

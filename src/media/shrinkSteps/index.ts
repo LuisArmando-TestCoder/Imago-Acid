@@ -1,0 +1,1 @@
+export { shrinkSteps } from "./shrinkSteps";

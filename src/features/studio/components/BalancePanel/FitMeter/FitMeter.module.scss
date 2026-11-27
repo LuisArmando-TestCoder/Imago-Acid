@@ -1,0 +1,38 @@
+@use "mixins" as *;
+
+.meter {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 8px 12px;
+}
+
+.caption {
+  @include label;
+}
+
+.value {
+  @include display;
+  font-size: 38px;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.4s var(--ease);
+
+  [data-phase="seeking"] & {
+    color: var(--violet);
+  }
+
+  [data-phase="settled"] & {
+    color: var(--acid);
+  }
+}
+
+.bar {
+  grid-column: 1 / -1;
+  height: 2px;
+  background: linear-gradient(var(--violet), var(--violet)) 0 0 / calc(var(--fit) * 100%) 100% no-repeat, var(--line-strong);
+  transition: background-size 0.3s var(--ease);
+
+  [data-phase="settled"] & {
+    background-image: linear-gradient(var(--acid), var(--acid));
+  }
+}

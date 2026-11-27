@@ -1,0 +1,1 @@
+export { fitScore } from "./fitScore";

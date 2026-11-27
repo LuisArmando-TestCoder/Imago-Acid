@@ -1,0 +1,15 @@
+@use "mixins" as *;
+
+.bar {
+  grid-area: footer;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 22px 14px 28px;
+  border-top: 1px solid var(--line);
+
+  @include compact {
+    flex-wrap: wrap;
+    padding: 16px 20px 24px;
+  }
+}

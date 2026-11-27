@@ -1,0 +1,90 @@
+@use "mixins" as *;
+
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.status {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.counter {
+  @include label;
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+
+  [data-live="true"] & {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--acid);
+
+    &::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--acid);
+      box-shadow: 0 0 10px var(--acid);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+  }
+}
+
+.passName {
+  @include display;
+  font-size: clamp(34px, 4vw, 64px);
+  font-style: italic;
+  text-shadow: 0 2px 30px rgb(9 6 26 / 80%);
+  animation: land 0.5s var(--ease) both;
+}
+
+.meta {
+  @include label;
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 8px rgb(9 6 26 / 90%);
+}
+
+.progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--acid);
+  box-shadow: 0 0 16px var(--acid);
+  transform: scaleX(var(--progress));
+  transform-origin: left;
+  transition:
+    transform 0.3s var(--ease),
+    opacity 0.6s var(--ease);
+
+  [data-live="true"] & {
+    opacity: 0;
+  }
+}
+
+/* Starts visible: the name must read even if the main thread is too busy to animate. */
+@keyframes land {
+  from {
+    transform: translateY(12px) skewX(-6deg);
+    letter-spacing: 0.04em;
+  }
+}
+
+@keyframes pulse {
+  50% { opacity: 0.25; }
+}

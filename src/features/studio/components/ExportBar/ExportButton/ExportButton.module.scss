@@ -1,0 +1,78 @@
+@use "mixins" as *;
+
+.button {
+  @include reset-button;
+  @include focus-ring;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  height: 48px;
+  padding: 0 8px 0 24px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--acid);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 0 40px rgb(212 255 58 / 25%);
+  transition:
+    box-shadow 0.4s var(--ease),
+    transform 0.4s var(--ease);
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 0 60px rgb(212 255 58 / 50%);
+    transform: translateY(-1px);
+
+    .arrow {
+      transform: translateY(2px);
+    }
+  }
+
+  &:disabled {
+    background: var(--line-strong);
+    color: var(--muted);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+}
+
+.button[data-working="true"] {
+  border: 1px solid var(--acid);
+  background: var(--ink-raised);
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+  cursor: progress;
+
+  .fill {
+    background: rgb(212 255 58 / 32%);
+  }
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  transform: scaleX(var(--progress));
+  transform-origin: left;
+  transition: transform 0.25s linear;
+}
+
+.label,
+.arrow {
+  position: relative;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--acid);
+  font-size: 15px;
+  transition: transform 0.4s var(--ease);
+}

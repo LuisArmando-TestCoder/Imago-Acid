@@ -1,0 +1,1 @@
+export { isMotionContainer } from "./isMotionContainer";

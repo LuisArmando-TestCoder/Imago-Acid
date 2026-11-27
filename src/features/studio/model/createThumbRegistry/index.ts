@@ -1,0 +1,1 @@
+export { createThumbRegistry } from "./createThumbRegistry";

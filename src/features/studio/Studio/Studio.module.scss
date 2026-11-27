@@ -1,0 +1,53 @@
+@use "mixins" as *;
+
+.studio {
+  display: grid;
+  grid-template:
+    "mast mast mast" auto
+    "controls stage side" minmax(0, 1fr)
+    "footer footer footer" auto
+    / minmax(280px, 340px) minmax(0, 1fr) minmax(260px, 330px);
+  height: 100dvh;
+  overflow: hidden;
+
+  @include compact {
+    grid-template:
+      "mast" auto
+      "stage" auto
+      "controls" auto
+      "side" auto
+      "footer" auto
+      / 1fr;
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+}
+
+.controls {
+  grid-area: controls;
+  display: grid;
+  align-content: start;
+  gap: 34px;
+  min-height: 0;
+  padding: 22px 0 22px 28px;
+  overflow-y: auto;
+  scrollbar-width: none;
+
+  @include compact {
+    padding: 8px 20px 28px;
+  }
+}
+
+.side {
+  grid-area: side;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 28px;
+  min-height: 0;
+  padding: 22px 22px 18px 0;
+
+  @include compact {
+    padding: 0 20px 20px;
+  }
+}

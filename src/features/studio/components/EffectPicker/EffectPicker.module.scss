@@ -1,0 +1,80 @@
+@use "mixins" as *;
+
+.picker {
+  display: grid;
+  gap: 6px;
+}
+
+.list {
+  display: grid;
+}
+
+.item {
+  @include reset-button;
+  @include focus-ring;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: baseline;
+  width: 100%;
+  padding: 8px 0 7px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  transition: padding 0.4s var(--ease);
+
+  &:hover {
+    padding-left: 8px;
+  }
+
+  &[aria-pressed="true"] {
+    padding-left: 8px;
+
+    .name {
+      color: var(--acid);
+      font-style: italic;
+    }
+
+    .index::before {
+      transform: scale(1);
+    }
+  }
+}
+
+.index {
+  position: relative;
+  color: var(--muted);
+  font-size: 11px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -14px;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: var(--acid);
+    box-shadow: 0 0 12px var(--acid);
+    transform: scale(0);
+    transition: transform 0.4s var(--ease);
+  }
+}
+
+.name {
+  @include display;
+  font-size: 30px;
+  transition: color 0.3s var(--ease);
+}
+
+/* Only the chosen effect explains itself: nine effects have to fit above the controls. */
+.tagline {
+  display: none;
+  grid-column: 2;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+
+  [aria-pressed="true"] > & {
+    display: block;
+  }
+}

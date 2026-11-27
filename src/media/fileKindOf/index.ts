@@ -1,0 +1,1 @@
+export { fileKindOf } from "./fileKindOf";

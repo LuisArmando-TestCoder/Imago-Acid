@@ -1,0 +1,21 @@
+@use "mixins" as *;
+
+.title {
+  @include label;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--paper);
+}
+
+.index {
+  color: var(--acid);
+}
+
+.aside {
+  margin-left: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}

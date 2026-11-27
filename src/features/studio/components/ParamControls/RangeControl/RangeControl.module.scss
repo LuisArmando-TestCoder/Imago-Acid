@@ -1,0 +1,73 @@
+@use "mixins" as *;
+
+.control {
+  --tone: var(--acid);
+  --tone-glow: rgb(212 255 58 / 60%);
+  display: grid;
+  gap: 10px;
+
+  /* Steered by the homeostat: violet, so you can see what moves on its own. */
+  &[data-auto="true"] {
+    --tone: var(--violet);
+    --tone-glow: rgb(169 139 255 / 60%);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.label {
+  @include label;
+}
+
+.value {
+  margin-left: auto;
+  color: var(--paper);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+@mixin thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tone);
+  box-shadow:
+    0 0 0 4px var(--ink),
+    0 0 18px var(--tone-glow);
+  transition:
+    transform 0.25s var(--ease),
+    background 0.25s var(--ease);
+}
+
+.input {
+  @include focus-ring;
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  margin: 0;
+  background: linear-gradient(var(--tone), var(--tone)) 0 50% / var(--fill) 1px no-repeat,
+    linear-gradient(var(--line-strong), var(--line-strong)) 0 50% / 100% 1px no-repeat;
+  cursor: ew-resize;
+
+  &::-webkit-slider-thumb {
+    @include thumb;
+    appearance: none;
+  }
+
+  &::-moz-range-thumb {
+    @include thumb;
+  }
+
+  &:active::-webkit-slider-thumb {
+    transform: scale(1.35);
+  }
+
+  &:active::-moz-range-thumb {
+    transform: scale(1.35);
+  }
+}

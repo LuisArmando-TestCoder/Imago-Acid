@@ -1,0 +1,1 @@
+export { transitionOf } from "./transitionOf";

@@ -1,0 +1,1 @@
+export { uploadFrame } from "./uploadFrame";

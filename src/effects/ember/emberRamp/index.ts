@@ -1,0 +1,1 @@
+export { emberRamp } from "./emberRamp";

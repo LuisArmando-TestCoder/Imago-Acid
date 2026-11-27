@@ -1,0 +1,50 @@
+@use "mixins" as *;
+
+.panel {
+  display: grid;
+  gap: 18px;
+}
+
+.phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+
+  [data-balance="seeking"] & {
+    color: var(--violet);
+
+    &::before {
+      background: var(--violet);
+      box-shadow: 0 0 10px var(--violet);
+      animation: seek 0.9s ease-in-out infinite;
+    }
+  }
+
+  [data-balance="settled"] & {
+    color: var(--acid);
+
+    &::before {
+      background: var(--acid);
+      box-shadow: 0 0 10px var(--acid);
+    }
+  }
+}
+
+.error {
+  color: var(--rose);
+  font-size: 11px;
+}
+
+@keyframes seek {
+  50% {
+    opacity: 0.2;
+  }
+}

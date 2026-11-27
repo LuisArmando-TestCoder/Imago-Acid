@@ -1,0 +1,1 @@
+export { bindInputs } from "./bindInputs";

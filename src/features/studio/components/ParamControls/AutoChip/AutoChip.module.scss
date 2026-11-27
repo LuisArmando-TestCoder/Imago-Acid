@@ -1,0 +1,29 @@
+@use "mixins" as *;
+
+.chip {
+  @include reset-button;
+  @include focus-ring;
+  @include label;
+  height: 16px;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  line-height: 14px;
+  transition:
+    color 0.25s var(--ease),
+    border-color 0.25s var(--ease),
+    background 0.25s var(--ease);
+
+  &[aria-pressed="true"] {
+    border-color: var(--violet);
+    background: rgb(169 139 255 / 14%);
+    color: var(--violet);
+  }
+
+  &:hover {
+    border-color: var(--paper);
+    color: var(--paper);
+  }
+}

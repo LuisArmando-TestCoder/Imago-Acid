@@ -1,0 +1,41 @@
+@use "mixins" as *;
+
+.bar {
+  grid-area: range;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.info {
+  @include label;
+  margin: 0;
+
+  em {
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-style: italic;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action {
+  @include pill;
+  height: 28px;
+  padding: 0 12px;
+  font-size: 10px;
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+}

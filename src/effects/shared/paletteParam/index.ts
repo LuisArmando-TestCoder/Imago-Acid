@@ -1,0 +1,1 @@
+export { paletteParam } from "./paletteParam";

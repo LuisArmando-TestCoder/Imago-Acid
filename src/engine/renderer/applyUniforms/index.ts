@@ -1,0 +1,1 @@
+export { applyUniforms } from "./applyUniforms";

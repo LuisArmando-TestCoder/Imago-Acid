@@ -1,0 +1,40 @@
+@use "mixins" as *;
+
+.picker {
+  @include pill;
+  position: relative;
+
+  &:focus-within {
+    outline: 1px solid var(--acid);
+    outline-offset: 3px;
+  }
+
+  &[data-variant="solid"] {
+    border-color: var(--acid);
+    background: var(--acid);
+    color: var(--ink);
+
+    &:hover {
+      background: transparent;
+      color: var(--acid);
+    }
+  }
+
+  &[data-variant="small"] {
+    height: 26px;
+    padding: 0 10px;
+    font-size: 10px;
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}

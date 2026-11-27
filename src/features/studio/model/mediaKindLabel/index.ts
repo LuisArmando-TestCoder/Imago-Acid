@@ -1,0 +1,1 @@
+export { mediaKindLabel } from "./mediaKindLabel";

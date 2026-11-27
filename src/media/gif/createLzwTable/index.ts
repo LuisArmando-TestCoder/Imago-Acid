@@ -1,0 +1,1 @@
+export { createLzwTable } from "./createLzwTable";

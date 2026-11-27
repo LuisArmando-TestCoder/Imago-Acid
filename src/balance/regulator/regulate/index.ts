@@ -1,0 +1,1 @@
+export { regulate } from "./regulate";

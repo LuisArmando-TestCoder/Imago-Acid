@@ -1,0 +1,1 @@
+export { auraPalette } from "./auraPalette";

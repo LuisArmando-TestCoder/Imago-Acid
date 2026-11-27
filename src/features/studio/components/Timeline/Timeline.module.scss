@@ -1,0 +1,17 @@
+@use "mixins" as *;
+
+.timeline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "transport track"
+    "transport range";
+  gap: 8px 18px;
+  align-items: center;
+  padding-top: 14px;
+
+  @include compact {
+    grid-template-columns: 1fr;
+    grid-template-areas: "transport" "track" "range";
+  }
+}

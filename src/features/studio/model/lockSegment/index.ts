@@ -1,0 +1,1 @@
+export { lockSegment } from "./lockSegment";

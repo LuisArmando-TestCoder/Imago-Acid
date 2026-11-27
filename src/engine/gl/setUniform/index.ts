@@ -1,0 +1,1 @@
+export { setUniform } from "./setUniform";

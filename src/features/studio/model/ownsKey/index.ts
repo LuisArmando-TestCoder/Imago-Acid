@@ -1,0 +1,1 @@
+export { ownsKey } from "./ownsKey";

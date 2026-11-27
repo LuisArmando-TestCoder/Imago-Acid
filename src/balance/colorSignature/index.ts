@@ -1,0 +1,1 @@
+export { colorSignature } from "./colorSignature";

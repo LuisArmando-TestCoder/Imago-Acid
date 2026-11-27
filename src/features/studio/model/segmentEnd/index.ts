@@ -1,0 +1,1 @@
+export { segmentEnd } from "./segmentEnd";

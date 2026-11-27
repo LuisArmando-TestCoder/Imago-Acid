@@ -1,0 +1,1 @@
+export { firstFile } from "./firstFile";

@@ -1,0 +1,1 @@
+export { degreesToVector } from "./degreesToVector";

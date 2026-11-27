@@ -1,0 +1,1 @@
+export { shortSide } from "./shortSide";

@@ -1,0 +1,58 @@
+@use "mixins" as *;
+
+.group {
+  border-bottom: 1px solid var(--line);
+
+  &[open] .summary::before {
+    transform: rotate(90deg);
+  }
+}
+
+.summary {
+  @include label;
+  @include focus-ring;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  color: var(--paper);
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::before {
+    content: "›";
+    color: var(--acid);
+    font-size: 13px;
+    line-height: 1;
+    transition: transform 0.3s var(--ease);
+  }
+}
+
+.name {
+  @include display;
+  font-size: 20px;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.steered {
+  color: var(--violet);
+  font-size: 9px;
+}
+
+.count {
+  margin-left: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.list {
+  display: grid;
+  gap: 22px;
+  padding: 6px 0 22px;
+}

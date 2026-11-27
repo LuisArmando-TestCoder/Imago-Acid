@@ -1,0 +1,1 @@
+export { joinSegment } from "./joinSegment";
